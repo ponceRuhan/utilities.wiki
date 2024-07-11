@@ -48,6 +48,9 @@ $\bar{q}$ | Dynamic pressure | $[Pa]$
 
 $\gamma$ | ratio specific heat | 1.4 (constant)
 
+$\rho$ | Mass density | $[\tfrac{kg}{m^3}]$
+
+$\rho_{SL}$ | Mass density at sea-level | $[\tfrac{kg}{m^3}]$
 
 ## True airspeed
 $$
@@ -95,3 +98,41 @@ $$
 
 as can be seen, $M$ appears on both sides of the equation. One method to approach the supersonic M calculation in a computer algorithm is first determine if $M$ is indeed greater than 1.0 by calculating $M$ from the subsonic equation. If $M$ is greater thas 1.0 at that point, then use the value of $M$ from the subsonic equation as the initial condition in the supersonic equation. Then perform a simple iteration until $M$ converges to a value.
 
+## Calibrated airspeed
+
+The gauge is "calibrated" to read true airspeed at sea-level standard pressure and temperature.
+
+for $V_c < a_{SL}$:
+
+$$
+V_c = a_{SL} \sqrt{5\left[ \left(\dfrac{q_c}{p_{SL}} + 1\right)^{\tfrac{2}{7}} - 1\right]}
+$$
+
+for $V_c \geq a_{SL}$:
+
+$$
+V_c = a_{SL} 0.881285 \sqrt{\left(\dfrac{q_c}{p_{SL}} + 1 \right) \left[1 - 
+   \left[\dfrac{1}{7 \left(\tfrac{V_c}{a_{SL}} \right)^2}\right]\right]^{2.5}}
+$$
+
+note that $V_c$ occurs on both sides of equation. The solution is simply to use the subsonic formula to obtain a first iteration. It should be emphasized that the supersonic formula is $V_c \geq a_{SL}$ and NOT $M \geq 1$.
+
+## Equivalent airspeed
+
+Equivalent airspeed is defined from the incompressible dynamic pressure formula.
+
+$$
+\bar{q} = \dfrac{\rho V_t^2}{2} = \dfrac{\rho_{SL} V_e^2}{2}
+$$
+
+where
+
+$$
+\sigma = \dfrac{\rho}{\rho_{SL}}
+$$
+
+thus,
+
+$$
+V_e = V_t \sqrt{\sigma}
+$$
