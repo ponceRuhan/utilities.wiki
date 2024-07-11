@@ -15,4 +15,83 @@ REFERENCES:
 ## Dynamic viscosity and coefficient of thermal conductivity
 ![viscosity_thermalCond](https://github.com/ponceRuhan/utilities/assets/95920192/ba29fb98-7194-48e2-a481-0ca7f8e9d856)
 
+# AIRSPEED
+
+## Symbols
+
+
+$V_t$ | True airspeed  |  $[m/s]$
+
+$V_e$ | Equivalent airspeed | $[m/s]$
+
+$V_c$ | Calibrated airspeed | $[m/s]$
+
+$\vec{V}_t$ | True airspeed vector |  $[m/s]$
+
+$\vec{V}_g$ | Speed with respect to the ground | $[m/s]$
+
+$\vec{V}_w$ | Windspeed vector | $[m/s]$
+
+$M$   | Mach number |  $[m/s]$
+
+$a$ | Speed of sound | $[m/s]$
+
+$a_{SL}$ | Speed of sound at sea-level | $[m/s]$
+
+$p$ | Absolute static pressure | $[m/s]$
+
+$p_{SL}$ | Absolute static pressure at sea-level | $[m/s]$
+
+$q_c$ | Compressible dynamic pressure or Impact pressure | $[Pa]$
+
+$\bar{q}$ | Dynamic pressure | $[Pa]$
+
+$\gamma$ | ratio specific heat | 1.4 (constant)
+
+
+## True airspeed
+$$
+\begin{equation}
+ \vec{V}_{t} = \vec{V}_g + \vec{V}_w
+\end{equation}
+$$
+
+Magnitude of true airspeed:
+
+$$
+\begin{equation}
+ V_t = M a
+\end{equation}
+$$
+
+## Mach number
+
+Using the Bernoulli's equation for $M < 1$:
+
+$$
+q_c = p \left[ \left[ 1 + \left( \dfrac{(\gamma - 1)}{2} \right) M^2 \right]^{
+     \left[ \tfrac{\gamma}{(\gamma-1)} \right] } - 1 \right]
+$$
+
+substituting $\gamma = 1.40$ for $M < 1$:
+
+$$
+M = \sqrt{5\left[ \left(\tfrac{q_c}{p} + 1 \right)^{\tfrac{2}{7}} - 1 \right]}
+$$
+
+and the Rayleight supersonic pitot equation for $M \geq 1$:
+
+$$
+ q_c  = p \left[ \left( \dfrac{(\gamma + 1)}{2} \right) M^2 \right]^{\tfrac{\gamma}{(\gamma - 
+ 1)}}\left[\dfrac{(\gamma + 1)}{\left( 1 - \gamma + 2\gamma M^2 \right)^{\tfrac{1}{(\gamma - 1)}}} 
+ \right]^{\tfrac{1}{(\gamma - 1)} - 1 }
+$$
+
+solving
+
+$$
+M = 0.881285\sqrt{\left(\dfrac{q_c}{p} + 1 \right)\left( 1 - \dfrac{1}{7M^2} \right)^{2.5}}
+$$
+
+as can be seen, $M$ appears on both sides of the equation. One method to approach the supersonic M calculation in a computer algorithm is first determine if $M$ is indeed greater than 1.0 by calculating $M$ from the subsonic equation. If $M$ is greater thas 1.0 at that point, then use the value of $M$ from the subsonic equation as the initial condition in the supersonic equation. Then perform a simple iteration until $M$ converges to a value.
 
