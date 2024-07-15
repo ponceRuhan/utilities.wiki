@@ -1,3 +1,28 @@
+# AERONAUTIC'S AXIS
+
+In order to standardize all the analyses and tools, the geometric coordinate system (reference for CAD) will first be presented:
+
+![cad_axis](https://github.com/user-attachments/assets/6447fc94-fc17-4eb4-b4a5-c55ed14a9d59)
+
+An interesting point of standardization in the aeronautical world is the definition of the left (left hand - LH) and right (right hand - RH) sides of the aircraft. This nomenclature is always given from the pilot's point of view, i.e. the aircraft seen from behind.
+
+By convention, the aircraft's reference axis is broken down into 3 main axes:
+
+* Body axis
+* Stability axis
+* Wind axis
+
+Here we have to reflect on the axes presented! The distinction between these axes is due to the need to evaluate the aircraft's response to a given angular attitude.
+
+Therefore, the body axis presents the results seen by the body, without characterizing the angular influences. The stability axis translates the forces on the body in relation to the influence of the aircraft's angle of attack. Finally, the wind axis translates the responses on the body taking into account the influence of the angle of attack and sideslip angle.
+
+$$
+\left[ \vec{x}\right]_{s} = f(\alpha)
+$$
+
+$$
+\left[ \vec{x}\right]_{w} = f(\alpha, \beta)
+$$
 # U.S. STANDARD ATMOSPHERE 1976
 
 The U.S Standard Atmosphere, 1976 is an idealized, steady-state representation of the earth's atmosphere from surface to 90 km (geometric    altitude)
@@ -11,6 +36,7 @@ REFERENCES:
 
 ## Temperature and speed of sound
 ![temperature_speedSound](https://github.com/ponceRuhan/utilities/assets/95920192/0ce743cc-9c1b-4d61-bdc1-6a5baacd3f8f)
+
 
 ## Dynamic viscosity and coefficient of thermal conductivity
 ![viscosity_thermalCond](https://github.com/ponceRuhan/utilities/assets/95920192/ba29fb98-7194-48e2-a481-0ca7f8e9d856)
